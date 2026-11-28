@@ -9,10 +9,10 @@
         <relativePath/>
     </parent>
     <groupId>org.delcom</groupId>
-    <artifactId>ifs25026-p6-pbo2026-springboot-cashflow</artifactId>
+    <artifactId>ifs25003-p6-pbo2026-springboot-cashflow</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ifs25026-p6-pbo2026-springboot-cashflow</name>
-    <description>ifs25026-p6-pbo2026-springboot-cashflow</description>
+    <name>ifs25003-p6-pbo2026-springboot-cashflow</name>
+    <description>ifs25003-p6-pbo2026-springboot-cashflow</description>
     <url/>
     <licenses>
         <license/>

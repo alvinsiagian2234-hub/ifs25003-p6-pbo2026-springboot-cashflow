@@ -36,4 +36,4 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=ifs25026-p6-pbo2026-springboot-cashflow -Dsonar.projectName='ifs25026-p6-pbo2026-springboot-cashflow'
+        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=ifs25003-p6-pbo2026-springboot-cashflow -Dsonar.projectName='ifs25003-p6-pbo2026-springboot-cashflow'

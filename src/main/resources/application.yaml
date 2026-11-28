@@ -1,6 +1,6 @@
 spring:
   application:
-    name: ifs25026-p6-pbo2026-springboot-cashflow
+    name: ifs25003-p6-pbo2026-springboot-cashflow
   datasource:
     url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
     username: ${DB_USERNAME}
