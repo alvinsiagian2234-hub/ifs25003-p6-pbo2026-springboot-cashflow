@@ -10,8 +10,9 @@ import com.vaadin.flow.theme.lumo.Lumo;
 @StyleSheet("styles.css")
 @PWA(name = "Cashflow", shortName = "Cashflow", iconPath = "icons/icon.png")
 public class App implements AppShellConfigurator {
-    @Override
+       @Override
     public void configurePage(AppShellSettings settings) {
+        settings.setPageTitle("Cashflow");  
         settings.addMetaTag("description",
                 "Masuk ke Cashflow untuk mencatat dan mengelola pemasukan, pengeluaran, serta saldo keuangan.");
     }
