@@ -38,6 +38,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         submit.setWidthFull();
         add(new H1("Daftar Cashflow"), fullName, username, password, submit,
                 new Anchor("login", "Sudah punya akun? Masuk"));
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setMaxWidth("420px");
         setJustifyContentMode(JustifyContentMode.CENTER);

@@ -3,7 +3,7 @@ package org.delcom.ifs25003p6pbo2026springbootcashflow.framework.view;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
@@ -30,8 +30,10 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         grid.addColumn(User::getFullName).setHeader("Nama lengkap");
         grid.addColumn(user -> user.getRole().name()).setHeader("Role");
         grid.addComponentColumn(user -> new Button("Lihat transaksi", event ->
-                UI.getCurrent().getPage().setLocation("/user-transactions?userId=" + user.getId())));
-        add(new H2("Daftar pengguna"), grid);
+                UI.getCurrent().getPage().setLocation("/user-transactions?userId=" + user.getId())))
+                .setHeader("Aksi");
+        add(new H1("Daftar pengguna"), grid);
+        getElement().setAttribute("role", "main");
         setSizeFull();
     }
 

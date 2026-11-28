@@ -1,7 +1,7 @@
 package org.delcom.ifs25003p6pbo2026springbootcashflow.framework.view;
 
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -37,7 +37,8 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
         this.userRepository = userRepository;
         this.financeUseCase = financeUseCase;
         this.userUseCase = userUseCase;
-        add(new H2("Transaksi pengguna"));
+        getElement().setAttribute("role", "main");
+        add(new H1("Transaksi pengguna"));
         grid.addColumn(Transaction::getId).setHeader("ID").setAutoWidth(true);
         grid.addColumn(Transaction::getDescription).setHeader("Keterangan");
         grid.addColumn(transaction -> presenter.formatMoney(transaction.getAmount())).setHeader("Jumlah");
@@ -47,7 +48,8 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
         grid.addComponentColumn(transaction -> transaction.getProofPath() == null
                 ? new Span("—")
                 : new com.vaadin.flow.component.html.Anchor(
-                        "/uploads/" + transaction.getProofPath(), "Lihat bukti"));
+                        "/uploads/" + transaction.getProofPath(), "Lihat bukti"))
+                .setHeader("Bukti");
         add(grid);
         setSizeFull();
     }

@@ -1,7 +1,7 @@
 package org.delcom.ifs25003p6pbo2026springbootcashflow.framework.view;
 
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -54,7 +54,8 @@ public class ProfileView extends VerticalLayout {
             }
         });
 
-        add(new H2("Profil pengguna"), fullName, username, password, photo, save);
+        add(new H1("Profil pengguna"), fullName, username, password, photo, save);
+        getElement().setAttribute("role", "main");
         setMaxWidth("640px");
         setPadding(true);
     }

@@ -4,7 +4,6 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -25,12 +24,18 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
     public MainLayout(IUserRepository userRepository) {
         this.userRepository = userRepository;
         setPrimarySection(Section.DRAWER);
-        HorizontalLayout header = new HorizontalLayout(new DrawerToggle(), new H2("Cashflow"));
+
+        Span title = new Span("Cashflow");
+        title.getStyle().set("font-size", "var(--lumo-font-size-xl)").set("font-weight", "600");
+        HorizontalLayout header = new HorizontalLayout(new DrawerToggle(), title);
+        header.getElement().setAttribute("role", "banner");
         header.setDefaultVerticalComponentAlignment(FlexComponent.Alignment.CENTER);
         header.setWidthFull();
-        header.expand(header.getComponentAt(1));
+        header.expand(title);
         addToNavbar(header);
 
+        drawer.getElement().setAttribute("role", "navigation");
+        drawer.getElement().setAttribute("aria-label", "Menu utama");
         drawer.setPadding(true);
         drawer.setSpacing(true);
         addToDrawer(drawer);

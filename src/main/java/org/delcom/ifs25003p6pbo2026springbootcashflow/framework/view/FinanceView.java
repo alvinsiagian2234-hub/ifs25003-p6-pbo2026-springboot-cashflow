@@ -5,7 +5,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;   // <-- UBAH (dari H2)
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
@@ -72,7 +72,8 @@ public class FinanceView extends VerticalLayout {
                 .orElseThrow(() -> new IllegalStateException("Sesi login tidak ditemukan"));
         setSizeFull();
         setPadding(true);
-        add(new H2("Ringkasan keuangan"), summaryCards(), toolbar(), buildGrid());
+        getElement().setAttribute("role", "main");   // <-- TAMBAH
+        add(new H1("Ringkasan keuangan"), summaryCards(), toolbar(), buildGrid());   // <-- UBAH (H2 -> H1)
         expand(grid);
         refresh();
     }
