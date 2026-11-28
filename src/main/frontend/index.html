@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Cashflow: catat dan kelola pemasukan, pengeluaran, serta saldo keuangan Anda." />
+  <title>Cashflow</title>
+  <style>
+    html, body, #outlet {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+    }
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .boot { padding: 1.5rem; }
+
+    @supports (-webkit-touch-callout: none) {
+      @media (display-mode: standalone) {
+        html {
+          height: 100lvh;
+        }
+      }
+    }
+  </style>
+  <!-- index.ts is included here automatically (either by the dev server or during the build) -->
+</head>
+<body>
+  <!-- Konten di dalam #outlet hanya fallback awal; React/Flow menggantinya saat aplikasi siap. -->
+  <div id="outlet">
+    <main class="boot">
+      <h1>Cashflow</h1>
+      <p>Memuat aplikasi...</p>
+    </main>
+  </div>
+</body>
+</html>
