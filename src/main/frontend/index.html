@@ -13,6 +13,12 @@
     }
     body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
     .boot { padding: 1.5rem; }
+    #boot-main {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: #f8fafc;
+    }
 
     @supports (-webkit-touch-callout: none) {
       @media (display-mode: standalone) {
@@ -32,5 +38,27 @@
       <p>Memuat aplikasi...</p>
     </main>
   </div>
+  <script>
+    // Pastikan halaman selalu punya landmark <main> dan <h1>, termasuk saat
+    // React sudah menghapus fallback tetapi view Flow belum tampil.
+    (function () {
+      var outlet = document.getElementById('outlet');
+      function sync() {
+        var real = outlet.querySelector('main, [role="main"]');
+        var temp = document.getElementById('boot-main');
+        if (real) {
+          if (temp) { temp.remove(); }
+        } else if (!temp) {
+          temp = document.createElement('main');
+          temp.id = 'boot-main';
+          temp.className = 'boot';
+          temp.innerHTML = '<h1>Cashflow</h1><p>Memuat aplikasi...</p>';
+          document.body.appendChild(temp);
+        }
+      }
+      new MutationObserver(sync).observe(outlet, { childList: true, subtree: true });
+      sync();
+    })();
+  </script>
 </body>
 </html>
