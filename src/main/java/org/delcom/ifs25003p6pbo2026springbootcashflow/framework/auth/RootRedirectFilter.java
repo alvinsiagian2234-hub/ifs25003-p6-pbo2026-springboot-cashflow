@@ -19,6 +19,8 @@ import java.io.IOException;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 10)
 public class RootRedirectFilter extends OncePerRequestFilter {
+    private static final String LOGIN_PATH = "/login";
+
     private final IUserRepository userRepository;
 
     public RootRedirectFilter(IUserRepository userRepository) {
@@ -27,21 +29,20 @@ public class RootRedirectFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        String root = request.getContextPath() + "/";
         return !"GET".equals(request.getMethod())
-                || !root.equals(request.getRequestURI())
+                || !"/".equals(request.getRequestURI())
                 || request.getParameter("v-r") != null;
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        boolean loggedIn = AuthSession.currentUser(request.getSession(false), userRepository).isPresent();
-        if (loggedIn) {
+        if (AuthSession.currentUser(request.getSession(false), userRepository).isPresent()) {
             chain.doFilter(request, response);
             return;
         }
+        response.setStatus(HttpServletResponse.SC_FOUND);
         response.setHeader("Cache-Control", "no-store");
-        response.sendRedirect(request.getContextPath() + "/login");
+        response.setHeader("Location", LOGIN_PATH);
     }
 }

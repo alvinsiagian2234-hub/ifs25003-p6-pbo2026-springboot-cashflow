@@ -18,35 +18,39 @@ import java.io.IOException;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 20)
 public class StaticAssetCacheFilter extends OncePerRequestFilter {
-    static final String IMMUTABLE = "public, max-age=31536000, immutable";
+    private static final String CACHE_CONTROL = "Cache-Control";
+    private static final String IMMUTABLE = "public, max-age=31536000, immutable";
+    private static final String BUILD_PREFIX = "/VAADIN/build/";
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getRequestURI().substring(request.getContextPath().length());
-        return !"GET".equals(request.getMethod()) || !path.startsWith("/VAADIN/build/");
+        return !"GET".equals(request.getMethod()) || !request.getRequestURI().startsWith(BUILD_PREFIX);
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        chain.doFilter(request, new HttpServletResponseWrapper(response) {
-            @Override
-            public void setHeader(String name, String value) {
-                super.setHeader(name, "Cache-Control".equalsIgnoreCase(name) ? IMMUTABLE : value);
-            }
+        chain.doFilter(request, new ImmutableCacheResponse(response));
+    }
 
-            @Override
-            public void addHeader(String name, String value) {
-                if ("Cache-Control".equalsIgnoreCase(name)) {
-                    super.setHeader(name, IMMUTABLE);
-                } else {
-                    super.addHeader(name, value);
-                }
+    private static final class ImmutableCacheResponse extends HttpServletResponseWrapper {
+        ImmutableCacheResponse(HttpServletResponse response) {
+            super(response);
+            response.setHeader(CACHE_CONTROL, IMMUTABLE);
+        }
+
+        @Override
+        public void setHeader(String name, String value) {
+            super.setHeader(name, CACHE_CONTROL.equalsIgnoreCase(name) ? IMMUTABLE : value);
+        }
+
+        @Override
+        public void addHeader(String name, String value) {
+            if (CACHE_CONTROL.equalsIgnoreCase(name)) {
+                super.setHeader(name, IMMUTABLE);
+            } else {
+                super.addHeader(name, value);
             }
-        });
-        if (!response.isCommitted() && response.getStatus() == HttpServletResponse.SC_OK
-                && response.getHeader("Cache-Control") == null) {
-            response.setHeader("Cache-Control", IMMUTABLE);
         }
     }
 }
